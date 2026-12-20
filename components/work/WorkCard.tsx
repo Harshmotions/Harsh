@@ -162,7 +162,7 @@ export default function WorkCard({ item, index, onOpen, eager = false }: WorkCar
       >
         <Image
           src={mediaUrl(item.poster)}
-          alt=""
+          alt={`${item.title}, motion design by Harsh Powar`}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
           loading={eager ? 'eager' : 'lazy'}

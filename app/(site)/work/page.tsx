@@ -1,12 +1,34 @@
+import type { Metadata } from 'next';
 import Container from '@/components/ui/Container';
 import WorkGrid from '@/components/work/WorkGrid';
 import { site } from '@/lib/site';
 import { work } from '@/lib/work';
 
-export const metadata = {
-  title: 'Work',
-  description: 'Performance ads, motion graphics and long-form edits. Every piece in one place.',
+const TITLE = 'Motion Design Portfolio | Harsh Powar';
+const DESCRIPTION =
+  'Performance ads, SaaS motion graphics and long-form edits by Harsh Powar, motion designer. Every piece in one place.';
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   alternates: { canonical: '/work' },
+  // Setting openGraph here replaces the root layout's block (metadata merges shallowly),
+  // so it repeats the shared fields and points og:url at /work instead of the home page.
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    siteName: 'Harsh Powar',
+    url: '/work',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: TITLE }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ['/opengraph-image'],
+  },
 };
 
 export default function WorkPage() {

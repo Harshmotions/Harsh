@@ -56,7 +56,7 @@ export default function ScrambleText({
           const c = text[i];
           s += i < locked || c === ' ' || c === '·' ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0];
         }
-        el.textContent = s;
+        el.dataset.text = s;
       }
       if (p < 1) frame.current = requestAnimationFrame(tick);
     };
@@ -85,9 +85,9 @@ export default function ScrambleText({
       onMouseEnter={replayOnHover && !reduceMotion ? run : undefined}
     >
       <span className="sr-only">{text}</span>
-      <span ref={out} aria-hidden="true">
-        {text}
-      </span>
+      {/* The visible copy is drawn from data-text by ::before, so the words sit in the
+          page text once (the sr-only copy) instead of twice for search engines */}
+      <span ref={out} aria-hidden="true" data-text={text} className="before:content-[attr(data-text)]" />
     </span>
   );
 }

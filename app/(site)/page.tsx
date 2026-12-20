@@ -5,7 +5,7 @@ import WorkSection from '@/components/work/WorkSection';
 import { mediaUrl, posterUrl, work } from '@/lib/work';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Harsh Powar | Video Editor & Motion Designer' },
+  title: { absolute: 'Harsh Powar | Motion Designer' },
   description:
     'Performance ads, motion graphics, and long-form edits for brands that measure what works.',
   alternates: {

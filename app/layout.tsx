@@ -40,7 +40,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.motionbyharsh.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Harsh Powar | Video Editor & Motion Designer',
+    default: 'Harsh Powar | Motion Designer',
     template: '%s | Harsh Powar',
   },
   description:
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     url: SITE_URL,
     siteName: 'Harsh Powar',
-    title: 'Harsh Powar | Video Editor & Motion Designer',
+    title: 'Harsh Powar | Motion Designer',
     description:
       'Performance ads, motion graphics, and long-form edits for brands that measure what works.',
     images: [
@@ -58,13 +58,13 @@ export const metadata: Metadata = {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'Harsh Powar | Video Editor & Motion Designer',
+        alt: 'Harsh Powar | Motion Designer',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Harsh Powar | Video Editor & Motion Designer',
+    title: 'Harsh Powar | Motion Designer',
     description:
       'Performance ads, motion graphics, and long-form edits for brands that measure what works.',
     images: ['/opengraph-image'],

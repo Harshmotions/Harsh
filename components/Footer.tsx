@@ -44,6 +44,12 @@ export default function Footer({
                 Email
               </a>
             )}
+            <a
+              href="https://shop.motionbyharsh.com/"
+              className="hover:text-accent transition-colors"
+            >
+              After Effects tools
+            </a>
           </div>
 
           <div className="font-body text-xs text-text-muted">

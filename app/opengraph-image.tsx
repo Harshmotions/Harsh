@@ -2,12 +2,12 @@ import { ImageResponse } from 'next/og';
 import { readFile } from 'fs/promises';
 import { join } from 'path';
 
-export const alt = 'motion by harsh | Video Editor & Motion Designer';
+export const alt = 'motion by harsh | Motion Designer';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 const TAGLINE = 'Performance ads, SaaS motion graphics & long-form edits for brands that measure what works.';
-const PILL = 'Video editor & motion designer · motionbyharsh.com';
+const PILL = 'Motion designer · motionbyharsh.com';
 
 // Satori needs raw TTF/OTF data; asking Google Fonts for only the glyphs we use keeps it tiny.
 async function loadGoogleFont(family: string, text: string) {

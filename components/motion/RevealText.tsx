@@ -27,16 +27,22 @@ const tags = { h1: motion.h1, h2: motion.h2, h3: motion.h3, p: motion.p };
 /**
  * Editorial heading reveal: each word rises out of its own mask as the heading
  * scrolls into view. Screen readers get the plain sentence once.
+ *
+ * Headings take their name from aria-label, so the words appear only once in the
+ * page text (a hidden copy made search engines read every heading twice). A <p>
+ * can't carry aria-label, so it keeps a visually hidden copy instead.
  */
 export default function RevealText({ text, as = 'h2', className, style, delay = 0 }: RevealTextProps) {
   const Tag = tags[as];
   const words = text.split(/\s+/).filter(Boolean);
   const [ref, inView] = useReplayInView<HTMLHeadingElement>('-80px');
+  const isHeading = as !== 'p';
 
   return (
     <Tag
       className={className}
       style={style}
+      aria-label={isHeading ? text : undefined}
       // All four tags are block text elements; the ref type only differs nominally
       ref={ref as React.Ref<HTMLHeadingElement & HTMLParagraphElement>}
       initial="hidden"
@@ -44,7 +50,7 @@ export default function RevealText({ text, as = 'h2', className, style, delay = 
       variants={container}
       custom={delay}
     >
-      <span className="sr-only">{text}</span>
+      {!isHeading && <span className="sr-only">{text}</span>}
       {words.map((w, i) => (
         <span key={i} aria-hidden="true">
           {/* Padding + negative margin keep descenders (g, y, p) inside the mask */}
