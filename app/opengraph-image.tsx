@@ -9,31 +9,25 @@ export const contentType = 'image/png';
 const TAGLINE = 'Performance ads, SaaS motion graphics & long-form edits for brands that measure what works.';
 const PILL = 'Motion designer · motionbyharsh.com';
 
-// Satori needs raw TTF/OTF data; asking Google Fonts for only the glyphs we use keeps it tiny.
-async function loadGoogleFont(family: string, text: string) {
-  const css = await (
-    await fetch(`https://fonts.googleapis.com/css2?family=${family}&text=${encodeURIComponent(text)}`)
-  ).text();
-  const url = css.match(/src: url\((.+?)\) format\('(opentype|truetype)'\)/)?.[1];
-  if (!url) throw new Error(`No font file found for ${family}`);
-  return (await fetch(url)).arrayBuffer();
-}
+// Satori needs raw TTF/OTF data. These files hold every printable ASCII character plus common
+// punctuation, saved from Google Fonts into app/fonts/og so the build needs no download.
+const ogFont = (file: string) => readFile(join(process.cwd(), 'app', 'fonts', 'og', file));
 
 export default async function Image() {
   const logo = await readFile(join(process.cwd(), 'public', 'logo-favicon.png'));
   const logoSrc = `data:image/png;base64,${logo.toString('base64')}`;
 
   const fonts = await Promise.all([
-    loadGoogleFont('Bricolage+Grotesque:wght@600', 'motion'),
-    loadGoogleFont('Bricolage+Grotesque:wght@400', 'byharsh'),
-    loadGoogleFont('Inter:wght@400', TAGLINE + PILL),
+    ogFont('bricolage-grotesque-600.ttf'),
+    ogFont('bricolage-grotesque-400.ttf'),
+    ogFont('inter-400.ttf'),
   ])
     .then(([bricolageSemibold, bricolageRegular, inter]) => [
       { name: 'Bricolage', data: bricolageSemibold, weight: 600 as const, style: 'normal' as const },
       { name: 'Bricolage', data: bricolageRegular, weight: 400 as const, style: 'normal' as const },
       { name: 'Inter', data: inter, weight: 400 as const, style: 'normal' as const },
     ])
-    // Font fetch failing must never break the build — fall back to the default font.
+    // A missing font file must never break the build: fall back to the default font.
     .catch(() => undefined);
 
   return new ImageResponse(

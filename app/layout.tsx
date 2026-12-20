@@ -1,39 +1,66 @@
 import type { Metadata } from 'next';
-import { Bricolage_Grotesque, Sora, Inter, Playfair_Display } from 'next/font/google';
+import localFont from 'next/font/local';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import JsonLd from '@/components/JsonLd';
 import { person, website } from '@/lib/seo';
 import './globals.css';
 
-const sora = Sora({
+// The fonts live in app/fonts, so a build never has to download them from Google Fonts
+// (a failed download there once broke a Vercel build). Each file is the variable Latin file
+// Google served for these weights, and every weight gets its own face pointing at it, as in
+// Google's own stylesheet, so text renders exactly as before. Characters outside Latin fall
+// back to the system font, as they did then. The size-matched stand-in fonts shown until a
+// font loads are declared in globals.css with Google's exact numbers, so nothing shifts.
+
+const sora = localFont({
   variable: '--font-sora',
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+  src: [
+    { path: './fonts/sora-latin.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/sora-latin.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/sora-latin.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/sora-latin.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/sora-latin.woff2', weight: '800', style: 'normal' },
+  ],
+  adjustFontFallback: false,
+  fallback: ['Sora Fallback'],
   display: 'swap',
 });
 
-const bricolage = Bricolage_Grotesque({
+const bricolage = localFont({
   variable: '--font-bricolage',
-  subsets: ['latin'],
-  weight: ['400', '600'],
+  src: [
+    { path: './fonts/bricolage-grotesque-latin.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/bricolage-grotesque-latin.woff2', weight: '600', style: 'normal' },
+  ],
+  declarations: [{ prop: 'font-stretch', value: '100%' }],
+  adjustFontFallback: false,
+  fallback: ['Bricolage Grotesque Fallback'],
   display: 'swap',
 });
 
-const inter = Inter({
+const inter = localFont({
   variable: '--font-inter',
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  src: [
+    { path: './fonts/inter-latin.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/inter-latin.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/inter-latin.woff2', weight: '600', style: 'normal' },
+  ],
+  adjustFontFallback: false,
+  fallback: ['Inter Fallback'],
   display: 'swap',
 });
 
-const playfair = Playfair_Display({
+const playfair = localFont({
   variable: '--font-playfair',
-  subsets: ['latin'],
-  weight: ['400', '700'],
   // Only ever used in italic ("by" in the logo, the hero's last word); skipping the
   // upright face saves a preloaded ~38 KB font file on every page.
-  style: ['italic'],
+  src: [
+    { path: './fonts/playfair-display-italic-latin.woff2', weight: '400', style: 'italic' },
+    { path: './fonts/playfair-display-italic-latin.woff2', weight: '700', style: 'italic' },
+  ],
+  adjustFontFallback: false,
+  fallback: ['Playfair Display Fallback'],
   display: 'swap',
 });
 

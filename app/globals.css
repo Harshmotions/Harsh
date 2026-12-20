@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/* ─── Stand-in fonts shown until each web font loads (app/layout.tsx) ──
+   A local system font resized to the web font's proportions, so text keeps its
+   size when the real font swaps in. The numbers are the ones Google Fonts used. */
+@font-face { font-family: 'Sora Fallback'; src: local('Arial'); ascent-override: 85.29%; descent-override: 25.5%; line-gap-override: 0%; size-adjust: 113.73%; }
+@font-face { font-family: 'Bricolage Grotesque Fallback'; src: local('Arial'); ascent-override: 88.21%; descent-override: 25.61%; line-gap-override: 0%; size-adjust: 105.43%; }
+@font-face { font-family: 'Inter Fallback'; src: local('Arial'); ascent-override: 90.44%; descent-override: 22.52%; line-gap-override: 0%; size-adjust: 107.12%; }
+@font-face { font-family: 'Playfair Display Fallback'; src: local('Times New Roman'); ascent-override: 97.25%; descent-override: 22.56%; line-gap-override: 0%; size-adjust: 111.26%; }
+
 /* ─── Animated glow properties (used by approach cards) ── */
 @property --btn-angle {
   syntax: '<angle>';
