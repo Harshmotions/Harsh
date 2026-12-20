@@ -139,10 +139,6 @@ export default async function WorkPiecePage({ params }: Props) {
                 <dt className="text-xs uppercase tracking-[0.2em] text-text-muted">Length</dt>
                 <dd className="mt-1 text-text tabular-nums">{formatDuration(item.duration)}</dd>
               </div>
-              <div className="col-span-2">
-                <dt className="text-xs uppercase tracking-[0.2em] text-text-muted">Made by</dt>
-                <dd className="mt-1 text-text">Harsh Powar, motion designer</dd>
-              </div>
             </dl>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
