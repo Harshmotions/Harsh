@@ -5,11 +5,11 @@
 
 function Wordmark() {
   return (
-    <>
-      <span style={{ fontFamily: 'var(--font-sora)', fontWeight: 800, color: 'var(--accent)', letterSpacing: '-0.035em' }}>motion</span>
-      <span style={{ fontFamily: 'var(--font-playfair)', fontStyle: 'italic', fontWeight: 400, color: 'rgba(255,255,255,0.85)', margin: '0 0.04em' }}>by</span>
-      <span style={{ fontFamily: 'var(--font-sora)', fontWeight: 400, color: '#ffffff', letterSpacing: '-0.035em' }}>harsh</span>
-    </>
+    <span className="brand-wordmark">
+      <span className="brand-motion">motion</span>
+      <span className="brand-by">by</span>
+      <span className="brand-harsh">harsh</span>
+    </span>
   );
 }
 

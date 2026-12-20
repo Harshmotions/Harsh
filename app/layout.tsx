@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Sora, Inter, Playfair_Display } from 'next/font/google';
+import { Bricolage_Grotesque, Sora, Inter, Playfair_Display } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
@@ -8,6 +8,13 @@ const sora = Sora({
   variable: '--font-sora',
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
+  display: 'swap',
+});
+
+const bricolage = Bricolage_Grotesque({
+  variable: '--font-bricolage',
+  subsets: ['latin'],
+  weight: ['400', '600'],
   display: 'swap',
 });
 
@@ -80,7 +87,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     // The inline script below sets attributes on <html> before hydration
-    <html lang="en" className={`${sora.variable} ${inter.variable} ${playfair.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${bricolage.variable} ${sora.variable} ${inter.variable} ${playfair.variable}`} suppressHydrationWarning>
       <head>
         {/* First visit to the home page in a session: show the intro (components/IntroLoader)
             and hold the hero's entrance until it lifts. Runs before first paint so neither

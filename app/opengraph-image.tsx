@@ -24,15 +24,13 @@ export default async function Image() {
   const logoSrc = `data:image/png;base64,${logo.toString('base64')}`;
 
   const fonts = await Promise.all([
-    loadGoogleFont('Sora:wght@800', 'motion'),
-    loadGoogleFont('Sora:wght@400', 'harsh'),
-    loadGoogleFont('Playfair+Display:ital@1', 'by'),
+    loadGoogleFont('Bricolage+Grotesque:wght@600', 'motion'),
+    loadGoogleFont('Bricolage+Grotesque:wght@400', 'byharsh'),
     loadGoogleFont('Inter:wght@400', TAGLINE + PILL),
   ])
-    .then(([soraBold, soraRegular, playfair, inter]) => [
-      { name: 'Sora', data: soraBold, weight: 800 as const, style: 'normal' as const },
-      { name: 'Sora', data: soraRegular, weight: 400 as const, style: 'normal' as const },
-      { name: 'Playfair', data: playfair, weight: 400 as const, style: 'italic' as const },
+    .then(([bricolageSemibold, bricolageRegular, inter]) => [
+      { name: 'Bricolage', data: bricolageSemibold, weight: 600 as const, style: 'normal' as const },
+      { name: 'Bricolage', data: bricolageRegular, weight: 400 as const, style: 'normal' as const },
       { name: 'Inter', data: inter, weight: 400 as const, style: 'normal' as const },
     ])
     // Font fetch failing must never break the build — fall back to the default font.
@@ -58,23 +56,15 @@ export default async function Image() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={logoSrc} width={96} height={96} style={{ borderRadius: 22, marginBottom: 44 }} alt="" />
 
-        {/* Wordmark: motion (Sora 800, accent) · by (Playfair italic) · harsh (Sora 400) */}
-        <div style={{ display: 'flex', alignItems: 'baseline', lineHeight: 1, marginBottom: 32 }}>
-          <span style={{ fontFamily: 'Sora', fontWeight: 800, fontSize: 112, color: '#4F8EF7', letterSpacing: -3 }}>
+        {/* Wordmark matches the shop: light “motion” and “harsh”, blue “by”. */}
+        <div style={{ display: 'flex', alignItems: 'baseline', lineHeight: 1, marginBottom: 32, fontFamily: 'Bricolage', letterSpacing: -4.48 }}>
+          <span style={{ fontWeight: 600, fontSize: 112, color: '#F0EDE8' }}>
             motion
           </span>
-          <span
-            style={{
-              fontFamily: 'Playfair',
-              fontStyle: 'italic',
-              fontSize: 112,
-              color: 'rgba(255,255,255,0.80)',
-              margin: '0 14px',
-            }}
-          >
+          <span style={{ fontWeight: 400, fontSize: 125.44, color: '#4F8EF7', letterSpacing: -4, margin: '0 -3px 0 -4.5px' }}>
             by
           </span>
-          <span style={{ fontFamily: 'Sora', fontWeight: 400, fontSize: 112, color: '#FFFFFF', letterSpacing: -3 }}>
+          <span style={{ fontWeight: 400, fontSize: 112, color: '#F0EDE8' }}>
             harsh
           </span>
         </div>
