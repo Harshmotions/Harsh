@@ -2,6 +2,7 @@
 // encodes everything in the export folder and uploads it to the Cloudflare R2 bucket served
 // at MEDIA_BASE. Plain MP4 (no streaming player): one request starts playback.
 import data from '@/content/work.json';
+import copyData from '@/content/work-copy.json';
 
 export const MEDIA_BASE = process.env.NEXT_PUBLIC_MEDIA_BASE ?? 'https://media.motionbyharsh.com';
 
@@ -52,4 +53,32 @@ export const ratioLabel = (w: number, h: number) => {
   ];
   const best = common.reduce((a, b) => (Math.abs(b[0] - r) < Math.abs(a[0] - r) ? b : a));
   return Math.abs(best[0] - r) / r < 0.04 ? best[1] : `${w}×${h}`;
+};
+
+// ── The /work/<slug> pages ──────────────────────────────────────────────────────────────
+// Their copy lives in content/work-copy.json, which publish-work.mjs never rewrites.
+
+interface WorkCopy {
+  description?: string;
+  /** ISO 8601, when the video went up. */
+  uploadDate?: string;
+}
+const copy = copyData as unknown as Record<string, WorkCopy | string>;
+const copyFor = (slug: string): WorkCopy => {
+  const c = copy[slug];
+  return typeof c === 'object' && c !== null ? c : {};
+};
+
+export const workBySlug = (slug: string) => work.find((w) => w.slug === slug);
+
+export const workDescription = (item: WorkItem) =>
+  copyFor(item.slug).description ?? item.note ?? `${item.title}, a motion design piece by Harsh Powar.`;
+
+export const workUploadDate = (item: WorkItem) => copyFor(item.slug).uploadDate;
+
+/** Seconds as an ISO 8601 duration ("PT16S", "PT1M4S"), for structured data. */
+export const isoDuration = (s: number) => {
+  const total = Math.max(1, Math.round(s));
+  const m = Math.floor(total / 60);
+  return `PT${m ? `${m}M` : ''}${total % 60 ? `${total % 60}S` : ''}`;
 };

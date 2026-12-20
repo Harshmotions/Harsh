@@ -1,0 +1,27 @@
+{
+  "_help": "Copy for the /work/<slug> pages, keyed by slug (see content/work.json). scripts/publish-work.mjs never touches this file. description: one or two plain sentences for the page and search results. uploadDate: when the video went up (the media bucket's Last-Modified). A piece without an entry still gets a page, with a generic line.",
+  "claude": {
+    "description": "Product UI motion built around the Claude app: the prompt bar, its quick-start chips and the model picker, animated in a dark, glowing palette.",
+    "uploadDate": "2026-10-20T18:34:59Z"
+  },
+  "drive-ui": {
+    "description": "Google Drive in motion: upload, drag and drop, and search, told in fifteen seconds of clean UI animation that ends on a dark brand reveal.",
+    "uploadDate": "2026-10-20T18:35:09Z"
+  },
+  "higgs-remake": {
+    "description": "Launch-style motion for Higgsfield's Super Computer: the Crazy Mode title card, a prompt going in, a loading state and the finished result.",
+    "uploadDate": "2026-10-20T18:35:32Z"
+  },
+  "ios-look-up": {
+    "description": "iOS Visual Look Up in motion: a photo of headphones turns into matching products and details, cut for vertical screens.",
+    "uploadDate": "2026-10-20T18:35:43Z"
+  },
+  "notion": {
+    "description": "Notion in motion: a loading state, the logo, then a 2026 Focus Board database coming to life, task by task.",
+    "uploadDate": "2026-10-20T18:35:56Z"
+  },
+  "spotify-taste": {
+    "description": "UI motion for a Spotify playlist feature, Taste+: the track list, playback controls and editing actions, finished with a pixel-glow green brand moment.",
+    "uploadDate": "2026-10-20T18:36:07Z"
+  }
+}

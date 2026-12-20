@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { Bricolage_Grotesque, Sora, Inter, Playfair_Display } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import JsonLd from '@/components/JsonLd';
+import { person, website } from '@/lib/seo';
 import './globals.css';
 
 const sora = Sora({
@@ -110,6 +112,8 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
+        {/* Who the site is about, for search engines: Harsh Powar, Motion Designer */}
+        <JsonLd data={{ '@context': 'https://schema.org', '@graph': [person, website] }} />
         {children}
         <Analytics />
         <SpeedInsights />

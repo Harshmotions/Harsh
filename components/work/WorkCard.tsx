@@ -20,7 +20,7 @@ interface WorkCardProps {
  * the middle of the screen. Clicking opens it full size in its own shape (WorkModal).
  */
 export default function WorkCard({ item, index, onOpen, eager = false }: WorkCardProps) {
-  const ref = useRef<HTMLButtonElement>(null);
+  const ref = useRef<HTMLAnchorElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const meltHostRef = useRef<HTMLDivElement>(null);
   const liveRef = useRef<HTMLDivElement>(null);
@@ -131,10 +131,16 @@ export default function WorkCard({ item, index, onOpen, eager = false }: WorkCar
   };
 
   return (
-    <motion.button
+    // A real link to the piece's own page (crawlable, and opens in a new tab on a middle or
+    // modified click); a plain click opens the modal instead, as before.
+    <motion.a
       ref={ref}
-      type="button"
-      onClick={onOpen}
+      href={`/work/${item.slug}`}
+      onClick={(e) => {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        onOpen();
+      }}
       onMouseEnter={(e) => {
         track(e);
         setPlaying(true);
@@ -206,6 +212,6 @@ export default function WorkCard({ item, index, onOpen, eager = false }: WorkCar
         </span>
       </div>
       {item.note && <p className="mt-1.5 pl-7 font-body text-sm text-text-muted line-clamp-1">{item.note}</p>}
-    </motion.button>
+    </motion.a>
   );
 }

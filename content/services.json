@@ -1,0 +1,45 @@
+{
+  "_help": "Copy for /services and /services/<slug>. A service with \"page\": true gets its own page (it needs real examples in the work grid); the others are listed on /services only. Rules: short and plain, no em dashes, Motion Designer is the only title.",
+  "overview": {
+    "title": "Services | Harsh Powar, Motion Designer",
+    "description": "Performance ads, SaaS motion graphics and long-form edits by Harsh Powar, motion designer. On retainer or per project.",
+    "lede": "I make performance ads, SaaS motion graphics and long-form edits for digital brands, on retainer or per project. Every cut has one job: make the business money."
+  },
+  "services": [
+    {
+      "slug": "performance-ads",
+      "name": "Performance ads",
+      "summary": "Ads built for the feed: a hook that stops the scroll, one clear message, and pacing that carries people to the offer.",
+      "page": false
+    },
+    {
+      "slug": "saas-motion-graphics",
+      "name": "SaaS motion graphics",
+      "summary": "Product UI animation that shows what your software does in seconds. Your interface, rebuilt and animated with clean timing.",
+      "page": true,
+      "title": "SaaS Motion Graphics and Product UI Animation | Harsh Powar",
+      "description": "SaaS motion graphics by Harsh Powar, motion designer: product UI animation that shows a feature in seconds, built from your interface. See the work.",
+      "lede": "Product UI animation that shows what your software does in seconds. Your interface, rebuilt and animated with clean timing, in the format each placement needs.",
+      "points": [
+        {
+          "title": "Your UI, rebuilt to move",
+          "text": "Screens, cards and flows rebuilt so every element can move on its own, not a screen recording with zooms."
+        },
+        {
+          "title": "One feature, one story",
+          "text": "Each piece follows a single feature or flow from start to finish, so a viewer gets it in seconds."
+        },
+        {
+          "title": "Every format",
+          "text": "Vertical, square, 4:3 and widescreen. The work below runs in five different shapes."
+        }
+      ]
+    },
+    {
+      "slug": "long-form-edits",
+      "name": "Long-form edits",
+      "summary": "Long-form edits with motion graphics and sound design that keep viewers watching to the end.",
+      "page": false
+    }
+  ]
+}

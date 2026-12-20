@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Container from '@/components/ui/Container';
 import FooterWordmark from '@/components/motion/FooterWordmark';
 
@@ -44,6 +45,9 @@ export default function Footer({
                 Email
               </a>
             )}
+            <Link href="/services" className="hover:text-accent transition-colors">
+              Services
+            </Link>
             <a
               href="https://shop.motionbyharsh.com/"
               className="hover:text-accent transition-colors"
